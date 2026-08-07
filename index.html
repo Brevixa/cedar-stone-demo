@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cedar &amp; Stone Landscape Co. | Design &amp; Build in Greater Denver</title>
+<meta name="description" content="Cedar & Stone designs and builds premium patios, hardscapes, and outdoor living spaces across the greater Denver area. Licensed, insured, and locally trusted.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --evergreen:#143d2b;
+    --evergreen-deep:#0e2c1f;
+    --cedar:#bc8a5f;
+    --sage:#9ba894;
+    --bone:#f6f3ec;
+    --bark:#1c1a15;
+    --line:rgba(20,61,43,.14);
+    --shadow:0 18px 50px -24px rgba(14,44,31,.55);
+    --sans:'Inter',system-ui,sans-serif;
+    --serif:'Fraunces',Georgia,serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--bark);
+    background:var(--bone);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .eyebrow{
+    font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--cedar);margin-bottom:18px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,243,236,.88);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--evergreen);letter-spacing:-.02em}
+  .brand span{color:var(--cedar)}
+  .nav-links{display:flex;gap:34px;align-items:center}
+  .nav-links a{font-size:.9rem;font-weight:500;color:var(--bark);opacity:.8;transition:opacity .2s}
+  .nav-links a:hover{opacity:1}
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--evergreen);color:var(--bone);
+    padding:11px 20px;border-radius:2px;font-weight:600;font-size:.88rem;
+    transition:background .2s;
+  }
+  .nav-cta:hover{background:var(--evergreen-deep)}
+  .menu-btn{display:none;background:none;border:none;font-size:1.5rem;color:var(--evergreen);cursor:pointer}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:96px 0 104px;overflow:hidden}
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background:
+      linear-gradient(180deg,rgba(14,44,31,.72),rgba(14,44,31,.86)),
+      linear-gradient(135deg,#2f5c43,#0e2c1f 60%,#14251b);
+  }
+  /* faux "landscape photo" texture so it never looks broken */
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;opacity:.35;
+    background:
+      radial-gradient(60% 40% at 80% 15%,rgba(188,138,95,.35),transparent 60%),
+      radial-gradient(50% 50% at 10% 90%,rgba(155,168,148,.4),transparent 55%);
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .hero-inner{max-width:760px;color:var(--bone)}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);color:var(--bone)}
+  .hero h1 em{font-style:italic;color:var(--cedar)}
+  .hero p{font-size:1.18rem;margin:26px 0 34px;max-width:560px;opacity:.92}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--cedar);color:var(--bark);
+    padding:15px 28px;border-radius:2px;font-weight:600;font-size:1rem;
+    transition:transform .15s,box-shadow .2s;box-shadow:var(--shadow);
+  }
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{color:var(--bone);font-weight:600;font-size:1rem;border-bottom:1px solid rgba(246,243,236,.4);padding-bottom:3px}
+
+  .trust-strip{
+    display:flex;gap:44px;flex-wrap:wrap;margin-top:64px;
+    padding-top:32px;border-top:1px solid rgba(246,243,236,.18);
+  }
+  .trust-strip .stat{color:var(--bone)}
+  .trust-strip .num{font-family:var(--serif);font-size:2.1rem;font-weight:600;line-height:1}
+  .trust-strip .lbl{font-size:.82rem;opacity:.78;margin-top:6px;letter-spacing:.02em}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:96px 0}
+  .section-head{max-width:640px;margin-bottom:56px}
+  .section-head h2{font-size:clamp(2rem,4vw,3rem);color:var(--evergreen)}
+  .section-head p{margin-top:18px;font-size:1.1rem;opacity:.82}
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--bone)}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .svc-card{
+    background:#fff;border:1px solid var(--line);border-radius:4px;
+    padding:38px 32px;transition:transform .2s,box-shadow .2s;
+  }
+  .svc-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .svc-icon{
+    width:52px;height:52px;border-radius:3px;margin-bottom:24px;
+    background:var(--evergreen);display:flex;align-items:center;justify-content:center;
+    color:var(--cedar);font-family:var(--serif);font-size:1.5rem;font-weight:600;
+  }
+  .svc-card h3{font-size:1.4rem;color:var(--evergreen);margin-bottom:12px}
+  .svc-card p{font-size:.98rem;opacity:.82}
+
+  /* ---------- PORTFOLIO ---------- */
+  .portfolio{background:var(--evergreen);color:var(--bone)}
+  .portfolio .section-head h2{color:var(--bone)}
+  .portfolio .section-head p{opacity:.85}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .shot{
+    position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;
+    display:flex;align-items:flex-end;padding:20px;
+    color:var(--bone);font-weight:600;font-size:.95rem;
+    /* labeled placeholders that look intentional, not broken */
+    background:linear-gradient(160deg,#2f5c43,#0e2c1f);
+    border:1px solid rgba(246,243,236,.12);
+  }
+  .shot::before{
+    content:"";position:absolute;inset:0;opacity:.4;
+    background:radial-gradient(70% 60% at 70% 20%,rgba(188,138,95,.4),transparent 60%);
+  }
+  .shot span{position:relative;z-index:1;background:rgba(14,44,31,.55);padding:6px 12px;border-radius:2px;backdrop-filter:blur(3px)}
+  .shot.tall{aspect-ratio:auto}
+
+  /* ---------- PROCESS ---------- */
+  .process{background:var(--bone)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .step{position:relative}
+  .step .n{
+    font-family:var(--serif);font-size:2.4rem;font-weight:600;color:var(--cedar);
+    line-height:1;margin-bottom:16px;
+  }
+  .step h3{font-size:1.25rem;color:var(--evergreen);margin-bottom:10px}
+  .step p{font-size:.95rem;opacity:.82}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .proof{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .quote{padding:32px;border:1px solid var(--line);border-radius:4px;background:var(--bone)}
+  .quote p{font-family:var(--serif);font-size:1.12rem;line-height:1.4;color:var(--evergreen);margin-bottom:20px}
+  .quote .who{font-size:.88rem;font-weight:600}
+  .quote .loc{font-size:.82rem;opacity:.7}
+  .stars{color:var(--cedar);letter-spacing:2px;margin-bottom:16px;font-size:.9rem}
+
+  /* ---------- CTA / FORM ---------- */
+  .cta{background:var(--evergreen-deep);color:var(--bone)}
+  .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .cta h2{font-size:clamp(2rem,4vw,2.9rem);color:var(--bone)}
+  .cta .lead{margin:20px 0 28px;font-size:1.1rem;opacity:.9}
+  .cta ul{list-style:none;display:grid;gap:12px}
+  .cta li{display:flex;gap:12px;align-items:center;font-size:.98rem;opacity:.92}
+  .cta li::before{content:"—";color:var(--cedar);font-weight:700}
+  form{background:var(--bone);color:var(--bark);padding:36px;border-radius:6px;box-shadow:var(--shadow)}
+  form h3{color:var(--evergreen);font-size:1.4rem;margin-bottom:22px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:3px;
+    font-family:var(--sans);font-size:.95rem;background:#fff;color:var(--bark);
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--evergreen)}
+  form button{
+    width:100%;background:var(--evergreen);color:var(--bone);border:none;
+    padding:15px;border-radius:3px;font-family:var(--sans);font-weight:600;font-size:1rem;
+    cursor:pointer;transition:background .2s;
+  }
+  form button:hover{background:var(--evergreen-deep)}
+  .form-note{font-size:.78rem;opacity:.7;text-align:center;margin-top:14px}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--bark);color:var(--bone);padding:64px 0 40px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:44px}
+  .foot-brand{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin-bottom:14px}
+  .foot-brand span{color:var(--cedar)}
+  footer p,footer a{font-size:.92rem;opacity:.78}
+  footer a:hover{opacity:1}
+  .foot-col h4{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cedar);margin-bottom:16px;font-weight:600}
+  .foot-col a{display:block;margin-bottom:9px}
+  .foot-bottom{border-top:1px solid rgba(246,243,236,.14);padding-top:24px;font-size:.82rem;opacity:.6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:900px){
+    .svc-grid,.gallery,.steps,.quotes{grid-template-columns:1fr 1fr}
+    .cta-grid,.foot-grid{grid-template-columns:1fr;gap:36px}
+    .nav-links{display:none}
+    .menu-btn{display:block}
+  }
+  @media(max-width:560px){
+    .svc-grid,.gallery,.steps,.quotes{grid-template-columns:1fr}
+    .trust-strip{gap:28px}
+    section{padding:64px 0}
+  }
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header>
+  <div class="wrap nav">
+    <div class="brand">Cedar <span>&amp;</span> Stone</div>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#work">Our Work</a>
+      <a href="#process">Process</a>
+      <a href="#reviews">Reviews</a>
+      <a class="nav-cta" href="#consult">Free consultation</a>
+    </nav>
+    <button class="menu-btn" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <p class="eyebrow">Design &amp; build · Greater Denver</p>
+      <h1>Backyards worth <em>coming home</em> to.</h1>
+      <p>Custom patios, hardscapes, and outdoor living spaces — designed and built by one team, from the first sketch to the last stone.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#consult">Get your free design consultation →</a>
+        <a class="btn-ghost" href="#work">See our work</a>
+      </div>
+      <div class="trust-strip">
+        <div class="stat"><div class="num">14</div><div class="lbl">Years in business</div></div>
+        <div class="stat"><div class="num">300+</div><div class="lbl">Projects completed</div></div>
+        <div class="stat"><div class="num">5.0★</div><div class="lbl">Across 120+ reviews</div></div>
+        <div class="stat"><div class="num">Licensed</div><div class="lbl">&amp; fully insured</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What we do</p>
+      <h2>One team for the whole project.</h2>
+      <p>No juggling a designer, a contractor, and three subcontractors. We handle design and construction under one roof, so nothing gets lost between the drawing and the dirt.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-icon">✦</div>
+        <h3>Landscape Design</h3>
+        <p>3D renderings and a clear plan before a single shovel hits the ground — so you see the finished space before you commit.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">▲</div>
+        <h3>Patios &amp; Hardscaping</h3>
+        <p>Flagstone, pavers, retaining walls, and fire features built to last Colorado winters and look better with age.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">◆</div>
+        <h3>Outdoor Living</h3>
+        <p>Outdoor kitchens, pergolas, landscape lighting, and water features that turn a yard into a second living room.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PORTFOLIO ================= -->
+<section class="portfolio" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Recent projects</p>
+      <h2>Built in the neighborhoods you know.</h2>
+      <p>A few of our favorite transformations across the Front Range. Swipe through — every one started as a bare yard.</p>
+    </div>
+    <div class="gallery">
+      <div class="shot"><span>Flagstone patio · Cherry Creek</span></div>
+      <div class="shot"><span>Fire pit &amp; seating wall · Wash Park</span></div>
+      <div class="shot"><span>Outdoor kitchen · Highlands Ranch</span></div>
+      <div class="shot"><span>Paver driveway · Littleton</span></div>
+      <div class="shot"><span>Pergola &amp; lighting · Golden</span></div>
+      <div class="shot"><span>Water feature · Boulder</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2>From idea to backyard in four steps.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <h3>Consultation</h3>
+        <p>We visit your property, listen to how you want to live outside, and talk honest numbers — free, no pressure.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h3>Design</h3>
+        <p>You get a 3D design and a fixed quote. We refine it together until it's exactly right.</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h3>Build</h3>
+        <p>Our own crews build it — no mystery subcontractors. Clean site, clear timeline, steady updates.</p>
+      </div>
+      <div class="step">
+        <div class="n">04</div>
+        <h3>Enjoy</h3>
+        <p>We walk the finished space with you and back it with a 3-year workmanship warranty.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="proof" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What clients say</p>
+      <h2>The kind of reviews that get shared over the fence.</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>“They turned a muddy slope into the best room in our house. Neighbors keep asking who did it.”</p>
+        <div class="who">Rachel M.</div>
+        <div class="loc">Wash Park, Denver</div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>“On budget, on schedule, and the 3D design meant zero surprises. Rare for a project this size.”</p>
+        <div class="who">David &amp; Priya K.</div>
+        <div class="loc">Highlands Ranch</div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>“Three years in and the patio still looks brand new. Worth every penny.”</p>
+        <div class="who">Tom B.</div>
+        <div class="loc">Golden</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA / FORM ================= -->
+<section class="cta" id="consult">
+  <div class="wrap cta-grid">
+    <div>
+      <p class="eyebrow">Free consultation</p>
+      <h2>Let's design your backyard.</h2>
+      <p class="lead">Tell us a little about your project and we'll set up a free on-site consultation. Most clients hear back the same day.</p>
+      <ul>
+        <li>No-pressure, no-cost first visit</li>
+        <li>Fixed quotes — the price is the price</li>
+        <li>Serving the greater Denver metro &amp; Front Range</li>
+      </ul>
+    </div>
+    <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Thanks — we\'ll be in touch!';">
+      <h3>Request your free consultation</h3>
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Jane Homeowner" required>
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input id="phone" type="tel" placeholder="(303) 555-0142" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="jane@email.com" required>
+      </div>
+      <div class="field">
+        <label for="project">Project type</label>
+        <select id="project">
+          <option>Patio / hardscaping</option>
+          <option>Full backyard design</option>
+          <option>Outdoor kitchen or living space</option>
+          <option>Not sure yet — need ideas</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="msg">Tell us about your space</label>
+        <textarea id="msg" rows="3" placeholder="We have a sloped backyard we'd love to make usable..."></textarea>
+      </div>
+      <button type="submit">Request free consultation</button>
+      <p class="form-note">We'll never share your info. Typical response time: same day.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Cedar <span>&amp;</span> Stone</div>
+        <p>Design/build landscaping for homeowners who want their backyard to be the best room in the house. Serving the greater Denver area since 2012.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="tel:+13035550142">(303) 555-0142</a>
+        <a href="mailto:hello@cedarstonedenver.com">hello@cedarstonedenver.com</a>
+        <a href="#consult">Free consultation</a>
+      </div>
+      <div class="foot-col">
+        <h4>Service area</h4>
+        <a href="#">Denver &amp; Cherry Creek</a>
+        <a href="#">Boulder &amp; Golden</a>
+        <a href="#">Highlands Ranch &amp; Littleton</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Cedar &amp; Stone Landscape Co. · Licensed &amp; insured</span>
+      <span>Demo site — built by Brivexa</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
